@@ -12,10 +12,8 @@ from pathlib import Path
 # Add src to path so imports work
 sys.path.insert(0, str(Path(__file__).parent / "src"))
 
-# Import the app
-# Import modules to register functions with the app
-# This makes all web endpoints and functions available
-from src.app import app
+# Import the src package — its __init__.py registers all functions/endpoints with the app
+from src import app
 
 # Re-export the app for Modal
 __all__ = ["app"]
